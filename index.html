@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#58cc02" />
+<title>申论搭配消消乐 · 动宾短语训练</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 首页 ============ -->
+  <section id="home" class="screen active">
+    <div class="home-head">
+      <div class="mascot-wrap">
+        <div class="mascot" id="homeMascot">
+          <div class="mascot-face">
+            <span class="eye left"></span><span class="eye right"></span>
+            <span class="beak"></span>
+          </div>
+          <div class="mascot-wing left"></div>
+          <div class="mascot-wing right"></div>
+        </div>
+      </div>
+      <h1 class="brand">申论搭配<span>消消乐</span></h1>
+      <p class="brand-sub">动宾短语 · 秒变笔杆子</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card streak">
+        <span class="stat-icon">🔥</span>
+        <div class="stat-num" id="streakNum">0</div>
+        <div class="stat-label">连续打卡</div>
+      </div>
+      <div class="stat-card xp">
+        <span class="stat-icon">⚡</span>
+        <div class="stat-num" id="xpNum">0</div>
+        <div class="stat-label">经验值</div>
+      </div>
+      <div class="stat-card badge">
+        <span class="stat-icon">🏅</span>
+        <div class="stat-num" id="badgeNum">0</div>
+        <div class="stat-label">徽章</div>
+      </div>
+    </div>
+
+    <div class="daily-goal">
+      <div class="goal-text">
+        <span class="goal-title">今日目标</span>
+        <span class="goal-desc" id="goalDesc">再完成 1 关即可达标</span>
+      </div>
+      <div class="goal-ring" id="goalRing">
+        <svg viewBox="0 0 60 60">
+          <circle class="ring-bg" cx="30" cy="30" r="26"/>
+          <circle class="ring-fg" cx="30" cy="30" r="26" id="goalArc"/>
+        </svg>
+        <span class="goal-ring-num" id="goalRingNum">0/1</span>
+      </div>
+    </div>
+
+    <button class="big-btn" id="startBtn">
+      <span class="btn-emoji">🎯</span>开始学习
+    </button>
+
+    <div class="home-footer">
+      <button class="ghost-btn" id="reviewBtn">📖 词库复习</button>
+      <button class="ghost-btn" id="aboutBtn">💡 玩法说明</button>
+    </div>
+  </section>
+
+  <!-- ============ 游戏页 ============ -->
+  <section id="game" class="screen">
+    <div class="game-top">
+      <button class="icon-btn" id="quitBtn">✕</button>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="heart" id="heartBox">❤️ <span id="heartCount">3</span></div>
+    </div>
+
+    <div class="game-body">
+      <div class="combo-banner" id="comboBanner">
+        <span class="combo-fire">🔥</span><span class="combo-text" id="comboText">连击 ×1</span>
+      </div>
+
+      <h2 class="game-title">把左边的动词，<br/>和右边的宾语 <span class="hl">配成规范表达</span></h2>
+
+      <div class="pair-area">
+        <div class="col col-verb" id="verbCol"></div>
+        <div class="col col-obj" id="objCol"></div>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ 结算页 ============ -->
+  <section id="result" class="screen">
+    <div class="result-inner">
+      <div class="result-mascot" id="resultMascot">
+        <div class="mascot celebrate">
+          <div class="mascot-face">
+            <span class="eye left"></span><span class="eye right"></span>
+            <span class="beak open"></span>
+          </div>
+          <div class="mascot-wing left up"></div>
+          <div class="mascot-wing right up"></div>
+        </div>
+      </div>
+      <h2 class="result-title" id="resultTitle">太棒了！</h2>
+      <div class="result-stats">
+        <div class="rs-item"><span class="rs-val" id="rsAccuracy">0%</span><span class="rs-label">正确率</span></div>
+        <div class="rs-item"><span class="rs-val" id="rsTime">0s</span><span class="rs-label">用时</span></div>
+        <div class="rs-item"><span class="rs-val" id="rsXp">+0</span><span class="rs-label">经验值</span></div>
+      </div>
+      <div class="new-badges" id="newBadges"></div>
+      <div class="result-words" id="resultWords"></div>
+      <button class="big-btn" id="againBtn"><span class="btn-emoji">🔄</span>再来一关</button>
+      <button class="ghost-btn wide" id="homeBtn">返回首页</button>
+    </div>
+  </section>
+
+  <!-- ============ 词库复习 ============ -->
+  <section id="review" class="screen">
+    <div class="review-head">
+      <button class="icon-btn" id="reviewBackBtn">←</button>
+      <h2>词库复习</h2>
+      <span class="review-count" id="reviewCount"></span>
+    </div>
+    <div class="review-filter" id="reviewFilter"></div>
+    <div class="review-list" id="reviewList"></div>
+  </section>
+
+  <!-- ============ 玩法说明 ============ -->
+  <section id="about" class="screen">
+    <div class="review-head">
+      <button class="icon-btn" id="aboutBackBtn">←</button>
+      <h2>玩法说明</h2>
+    </div>
+    <div class="about-body">
+      <div class="about-card">
+        <div class="about-emoji">🖱️</div>
+        <h3>怎么玩</h3>
+        <p>左边选一个 <b>动词</b>（如「筑牢」），右边选一个 <b>宾语</b>（如「……的根基」），配成规范表达即可消除。</p>
+      </div>
+      <div class="about-card">
+        <div class="about-emoji">❤️</div>
+        <h3>三条命</h3>
+        <p>每配错一次扣一颗心，三颗用完就结束。正确连击会积累 <b>🔥连击加成</b>，经验值更高。</p>
+      </div>
+      <div class="about-card">
+        <div class="about-emoji">🏅</div>
+        <h3>徽章与打卡</h3>
+        <p>连续学习、答对题目、积攒经验，都能解锁 <b>成就徽章</b>。每天玩一关，保持 <b>连续打卡</b>。</p>
+      </div>
+      <div class="about-card">
+        <div class="about-emoji">📖</div>
+        <h3>词库复习</h3>
+        <p>所有规范搭配都在「词库复习」里，按分类浏览，随时温习笔杆子素材。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 庆祝彩带 -->
+  <div id="confetti" class="confetti"></div>
+
+  <!-- 顶部提示 toast -->
+  <div id="toast" class="toast"></div>
+</div>
+
+<script src="data/lexicon.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
